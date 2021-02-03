@@ -1,0 +1,3 @@
+ [[Home]]
+
+   * [Week 1](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-1/)
