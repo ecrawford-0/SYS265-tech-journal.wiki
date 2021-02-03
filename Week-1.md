@@ -46,41 +46,36 @@ Finally I setup DNS on ad01 via the gui on mgmt01, I added a reverse lookup zone
 
 ## New tech terms and more:
 **Containerization**
-Containerization is a software development technique that involves encapsulating the software code and all its dependencies. This enables the code to run constantly on any infrastructure. Containerization was developed as an alternative to virtualization, as there could be issues transfer code from a linux virtual machine to the windows host machine. The container is abstracted away from the host machine, similar to how a virtual machine is separate from the host machine. There can be multiple containers on a single host system without impacting each other or the host. Containers are also more efficient than a virtual machine, since containers share the hosts operating system kernel and containers don't have their own OS adding overhead. There are several container engines, the most popular one being docker. Other alternatives include CoreOS, Mesos Containerizer, LXC Linux Containers, OpenVZ, and crio-d. ([Containerization](https://www.ibm.com/cloud/learn/containerization))
+Containerization is a software development technique that involves encapsulating the software code and all its dependencies. This enables the code to run constantly on any infrastructure. Containerization was developed as an alternative to virtualization, as there could be issues transfer code from a linux virtual machine to the windows host machine. The container is abstracted away from the host machine, similar to how a virtual machine is separate from the host machine. There can be multiple containers on a single host system without impacting each other or the host. Containers are also more efficient than a virtual machine, since containers share the hosts operating system kernel and containers don't have their own OS adding overhead. There are several container engines, the most popular one being docker. Other alternatives include CoreOS, Mesos Containerizer, LXC Linux Containers, OpenVZ, and crio-d. ([_Containerization_](https://www.ibm.com/cloud/learn/containerization))
 
 **Agile Operations:**
-Agile is a philosophy of working, and agile operations follows the agile philosophy which is in some way different than a traditional waterfall work environment.
-[link](https://www.agilest.org/agile-project-management/agile-operations/#:~:text=Agile%20Operations%20is%20the%20use,maintenance%20of%20a%20software%20system.&text=At%20the%20very%20least%2C%20Agile,a%20changing%20and%20uncertain%20environment.)
+Agile is a philosophy of working, and agile operations follows the agile philosophy in maintaining a software system. Agile operations is flexible as it addresses the need for systems to change and have the ability to adapt. In a traditional waterfall environment, the design document plans out everything and everything is developed and identified before any programming can begin. After all the coding is created and is tested upon before independent verification and validation. Next the software package is delivered, and then work begins on updates, bug fixes, and other changes. This way of operations is very rigid as stability is core to the ideology. Agile is different in several ways which include: welcoming of change, delivering working software frequently, teams are self-organized, developers and business analysts work closely, and progress is measured by the number of functions delivered not on lines of code or bugs fixed[("Why and How...")](https://www.agilest.org/agile-project-management/agile-operations/#:~:text=Agile%20Operations%20is%20the%20use,maintenance%20of%20a%20software%20system.&text=At%20the%20very%20least%2C%20Agile,a%20changing%20and%20uncertain%20environment.).
 
 **Distributed Computing:**
-
+Distributed Computing is a infrastructure model in which a network of computers solves computational task even being physically separated from each other. The computers of this network don't share memory, but instead will send messages over the network, which is over a local intranet. TCP/IP and UDP are used to send the messages between computers. When there is a problem to be solved by the computers, the problem is divided amongst the computers and the distributed application which is running on each computer will handle operational execution. Distributed computing application will often follow a client-server model. Distributed computing is being used in many different applications which have some kind of automation processes, but have been used in everything from e-learning platforms to artificial intelligence, and is even used in computationally intensive research projects.  There are three main types of distributed computing which are cloud computing, grid computing, and cluster computing [("Distributed Computing for...")](https://www.ionos.com/digitalguide/server/know-how/what-is-distributed-computing/).
 
 ***
 Sources:
 
-_Gateways— OPNsense Documentation_. https://docs.opnsense.org/manual/gateways.html. 
+_Containerization_. https://www.ibm.com/cloud/learn/containerization. Accessed 3 Feb. 2021.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Accessed 10 Sept. 2020.
 
-_General Information — Comparison to Commercial Alternatives | PfSense Documentation_. 
+“Distributed Computing for Efficient Digital Infrastructures.” _IONOS Digitalguide,_ 
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;https://docs.netgate.com/pfsense/en/latest/general/comparison-to-commercial-alternatives.html. Accessed 10 Sept. 2020.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;https://www.ionos.com/digitalguide/server/know-how/what-is-distributed-computing/. 
 
-“What Is a WAN? Wide-Area Network.” _Cisco_, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Accessed 3 Feb. 2021.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;https://www.cisco.com/c/en/us/products/switches/what-is-a-wan-wide-area-network.html.
+“Why and How to Shift to an Agile Operation Environment.” _Agilest®,_ 
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Accessed 10 Sept. 2020.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://www.agilest.org/agile-project-management/agile-operations/. Accessed 3 Feb. 
 
-_What Is PfSense - Introduction to Open Source Router/Firewall Operating System_. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2021.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;https://teklager.se/en/pfsense-introduction-open-source-router-firewall/. Accessed 10 Sept. 
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2020.
 ***
 
 <p align="right">
-    <a href="https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-8"> next ➡️  </a>
+    <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-2"> next ➡️  </a>
 </p>
 
  
