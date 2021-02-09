@@ -58,7 +58,7 @@ it says Internet Protocol Version 4 (TCP/IPv4), right click and select obtain an
 
 
 ## New tech terms and more:
-**Containerization**
+**SNMP Traps**
  ([_Containerization_](https://www.ibm.com/cloud/learn/containerization))
 
 **Agile Operations:**
