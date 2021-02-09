@@ -24,84 +24,37 @@ Now to install and configure snmp on fw01, I utilized the web gui. I logged into
 
 To setup nmon01 I took the same steps to setup web01, by using nmtui to configure the network to match the table above on New computer configuration, I also added a power user called emily in the same way as I did on web01. In addition to all this, I disabled RootLogin via ssh. To do so I changed the file /etc/ssh/sshd_config, and I changed the value of `PermitRootLogin` from `yes` to `no`, and saved the file. 
 ![techjournal-secure-ssh](https://user-images.githubusercontent.com/61421800/107390059-4eea1f80-6ac5-11eb-9a15-91f17369fdc9.PNG)
-Finally I restarted ssh with the command `systemctl restart sshd.service`
 
+Finally I restarted ssh with the command `systemctl restart sshd.service`. Install the snmp client on nmon01, run the command `sudo yum install net-snmap-utils`. To test that everything is working up to this point run the command `snmpwalk -Os -c SYS265 -v2c fw01-emily system` (make sure the community string is correct and there isn't any extra spaces). 
 
-## install snmap client on non01 via shh connection from mgmt01
-run command `sudo yum install net-snmap-utils`
+To install the snmpd service or the snmp server on web01, run the command `sudo yum install net-snmp-utils net-snmp`. I wanted to make changes to the default configuration file, but I first made a copy of the original and saved it elsewhere. I change the file /etc/snmp/snmd.conf so it looks like this
 
-test this works by typing in command `snmpwalk -Os -c SYS265 -v2c fw01-emily system`
-(make sure the community string is correct and there isn't any extra spaces)
+        com2sec myNetwork 10.0.5.0/24 SYS265
+        group myROGroup v2c myNetwork
+        view all included .1 80
+        access myROGroup "" any noauth exact all none none 
 
-## install snmpd (snmp server on web01)
-`sudo yum install net-snmp-utils net-snmp`
-make a copy of the default configurations and create a new configuration file. I simply moved the file the /etc/snmp/ and I created a new file in its place
+I saved the file and enabled service with command `sudo systemctl enable snmpd` then I started the service up with command `sudo systemctl start snmpd`. To check its running use command `sudo systemctl status snmpd`. On nmon I tested that snmp was working by running the command `snmpwalk -Os -c SYS265 -v2c web01-emily system`
 
-change the file /etc/snmp/snmd.conf so it looks like this
+### Step 3. configure ad01 and mgmt01
+To install the snmp service on ad01, I used mgmt01 and opened service manager. I right-clicked ad01 and added roles and features, and under features, selected `SNMP Service`
 
-com2sec myNetwork 10.0.5.0/24 SYS265
+![techjournal-ad01-install-snmp](https://user-images.githubusercontent.com/61421800/107392462-b43f1000-6ac7-11eb-849c-614234812007.PNG)
 
-group myROGroup v2c myNetwork
+To install snmp tools on mgmt01 I used mgmt01 and opened service manager. I right-clicked mgmt01 and added roles and features, and under features, selected `SNMP Tools`
 
-view all included .1 80
+![techjournal-mgmt01-install-snmp](https://user-images.githubusercontent.com/61421800/107392708-f49e8e00-6ac7-11eb-9c22-b3a30be9e72e.PNG)
 
-access myROGroup "" any noauth exact all none none 
+Now I enabled remote management on ad01 to continue configuring snmp on ad01. I invoked a windows powershell on ad01 via server manager on mgmt01 and entered the command `Set-NetFirewallRule -DisplayGroup "Remote Event Log Management: -Enabled True`. Now I can use computer management and selected Services and Applications. Select Services, then SNMP and click properties, under the security tab. Add the community string which was SYS265 for me. Then add nmon01 as host, remove the local host and restart the service. Now to test snmp is working on nmon01 run `snmpwalk -Os -c SYS265 -v2c ad01-emily system`.
 
+## How to add DHCP to AD01:
 
-save file and enable service with command `sudo systemctl enable snmpd` then start service with command `sudo systemctl start snmpd`. To check its running use command `sudo systemctl status snmpd`.
+On the server manager on mgmt01 add roles and features to ad01, on Server Roles Select DHCP server and install the DHCP server. Finish the post-deployment configuration. Install DHCP server tools on mgmt01 by adding roles and features, under features -> Remote Server Administration Tools -> Role Administration Tools -> DHCP server Tools. 
 
-Now allow the service through the firewall with the command `firewall-cmd --permanent --add-service=snmp` reload firewall with command `firewall-cmd --reload`
+Now select DHCP manager for ad01 via the Server Manager on mtmt01, under IPv4 select actions, and select "New Scope". Give the scope a new name such as emily.local. Following the wizard, set the start ip address to `10.0.5.150` and end ip address `10.0.5.175`. Set the subnet mask to `255.255.255.0`. Set the subnet mask to 255.255.255.0. Set the  Skip where it says "Add Exclusions and Delay". Leave the lease as 8 days. Leave the check box for configure dhcp options now. Set the router as `10.0.5.2`.  Make sure in the Domain Name and DNS server step, that the parent domain is set and that 10.0.5.5 should be set for the dns server. Skip setting up the WINS Servers. And Finish with the wizard. 
 
-on nmon run command `snmpwalk -Os -c SYS265 -v2c nmon1-emily system`
-
-## install snmp service on ad01
-on mgmt01 open server manager -> right-click ad01 -> add roles and features -> under features select `SNMP Service`
-
-## install snmp tools on mgmt01
-
-on mgmt01 open server manager -> right-click mgmt01 -> add roles and features -> under features select `SNMP Tools`
-
-## enable remote management on ad01
-on mgmt01 server manager -> right click -> Windows Powershell -> enter command `Set-NetFirewallRule -DisplayGroup "Remote Event Log Management: -Enabled True
-
-right-click ad01-> Computer management
-
-## snmp service security properties on ad01
-right-click ad01-> Computer management -> Services and Applications -> Services -> SNMP -> properties -> security tab -> add SYS265 community string -> add nmon01 as host -> remove local host -> restart service
-
-on nmon01 run `snmpwalk -Os -c SYS265 -v2c ad01-emily system`
-
-
-
-## How to add DHCP to FS01:
-1. on mgmt Server Manager -> All Servers -> right-click AD01 -> Add Roles and Features -> Under Server Roles select DHCP Server -> Under Features tab -> Remote Server Admin Tools -> Role Administration Tools -> select DHCP Server Tools -> Install
-2. After DHCP is done installing on ad01 -> click flag about "Post-deployment Configuration" -> click Complete DHCP configuration as shown in screenshot below:
-
-3. leave `Emily\emily.crawford-adm` for User Name and click commit
-
-4. go back to Server Manager -> All Servers -> right-click ad02 -> Add Roles and Features Under Server Roles -> DHCP Server -> Under Features tab -> Remote Server Admin Tools -> Role Administration Tools -> select DHCP Server Tools -> Install
-commit -adm acount 
-
-
-5. After DHCP Server Tools are installed go to FS01, right-click -> select DHCP manager
-6. Under IPv4 -> Actions -> select "New Scope"
-7. give the scope a name, such as emily.local scope
-8. set start ip address to `10.0.5.150` and end ip address `10.0.5.175`
-9. set subnet mask to `255.255.255.0`
-10. skip ip ranges to exclude
-11. decrease lease duration from 8 days to 1 day
-12. select Yes, I want to configure these options now
-13. set router address to `10.0.5.2` 
-14. Where it says server name enter `ad01` -> click resolve, it should add the ip address 10.0.5.8
-15. skip WNS Servers
-16. select Yes, I want to activate this scope now
-17. Finish wizard
-18. Now go back to wks01 and select `Obtain an IP address automatically` and `Obtain DNS server address automatically`, and running ipconfig /all should show wks01 is using an ip address given by the dhcp server, ad01.
-
-on wks01 -> control panel -> network and internet -> network and sharing center -> click ethernet0 -> properties -> scroll to where it says Internet Protocol Version 4 (TCP/IPv4) -> right click -> select obtain an ip address automatically
-
-on cmd type ipconfig /renew to get new ip address
-
+Now go on wks01 go to the control panel, under network and internet select network and sharing center. Click ethernet select properties, scroll to where  
+it says Internet Protocol Version 4 (TCP/IPv4), right click and select obtain an ip address automatically. Open a command prompt and type `ipconfig /renew` to receive the new ip address. 
 
 
 ## New tech terms and more:
@@ -132,10 +85,14 @@ _Containerization_. https://www.ibm.com/cloud/learn/containerization. Accessed 3
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2021.
 
+
 ***
+<p align="left">
+    <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-1">⬅️  previous </a>
+</p>
 
 <p align="right">
-    <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-3"> next ➡️  </a>
+    <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-3# "> next ➡️  </a>
 </p>
 
 
