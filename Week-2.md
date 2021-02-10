@@ -1,5 +1,5 @@
 # Lab Summary
-In this week's lab I set up Simple Network Management Protocol services (SNMP) on fw01, ad01, and a new machine web01. Then on another machine, nmon01, I configured to monitor the network and allow it to query for SNMP information on fw01, ad01, and web01. I also set up dhcp on ad01.  
+In this week's lab it was all about SNMP and setting it up on my network. The simple network management protocol is a protocol used for managing devices on a network. There are three versions of SNMP, versions 1 and 2 are not secure This is because the community string, which is like a password is sent in clear text across the network. The most recent version of SNMP is version 3, and it supports encryption, the only issue is that many older devices are not compatible with SNMP version 3. SNMP runs on port 161/udp. I set up Simple Network Management Protocol services (SNMP) on fw01, ad01, and a new machine web01. Then on another machine, nmon01, I configured to monitor the network and allow it to query for SNMP information on fw01, ad01, and web01. I also set up dhcp on ad01.
 
 ## New computer configurations:
 
@@ -59,12 +59,14 @@ it says Internet Protocol Version 4 (TCP/IPv4), right click and select obtain an
 
 ## New tech terms and more:
 **SNMP Traps**
+
+
  ([_Containerization_](https://www.ibm.com/cloud/learn/containerization))
 
-**Agile Operations:**
+**Other Proprietary Network Management solutions :**
 [("Why and How...")](https://www.agilest.org/agile-project-management/agile-operations/#:~:text=Agile%20Operations%20is%20the%20use,maintenance%20of%20a%20software%20system.&text=At%20the%20very%20least%2C%20Agile,a%20changing%20and%20uncertain%20environment.).
 
-**Distributed Computing:**
+**Management Information Base (MIB)**
 [("Distributed Computing for...")](https://www.ionos.com/digitalguide/server/know-how/what-is-distributed-computing/).
 
 ***
@@ -84,7 +86,7 @@ _Containerization_. https://www.ibm.com/cloud/learn/containerization. Accessed 3
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://www.agilest.org/agile-project-management/agile-operations/. Accessed 3 Feb. 
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2021.
-
+sn
 
 ***
 <p align="left">
