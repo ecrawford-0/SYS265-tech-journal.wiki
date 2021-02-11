@@ -107,21 +107,21 @@ The MIB or Management Information Base takes the OIDs and organizes them. MIB fi
 ***
 Sources:
 
-_Containerization_. https://www.ibm.com/cloud/learn/containerization. Accessed 3 Feb. 2021.
+“SNMP MIB and OIDs - What Are They and How Do They Work?” _Network Admin Tools_, 4 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sept. 2019, https://www.netadmintools.com/snmp-mib-and-oids/.
+
+“SNMP Protocol Architecture Guide: SNMP MIBs & SNMP OIDs Explained.” _Comparitech_, 23 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Nov. 2018, https://www.comparitech.com/de/net-admin/snmp-mibs-oids-explained/.
+
+_SNMP Trap Basics_. https://www.dpstele.com/snmp/trap-basics.php. Accessed 10 Feb. 2021.
+
+Wittmann, Martina. _SNMP Explained: What You Must Know About Monitoring via MIB and_ 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; _OIDs_. https://blog.paessler.com/snmp-monitoring-via-oids-mibs. Accessed 11 Feb. 2021.
 
 
-“Distributed Computing for Efficient Digital Infrastructures.” _IONOS Digitalguide,_ 
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;https://www.ionos.com/digitalguide/server/know-how/what-is-distributed-computing/. 
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Accessed 3 Feb. 2021.
-
-“Why and How to Shift to an Agile Operation Environment.” _Agilest®,_ 
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://www.agilest.org/agile-project-management/agile-operations/. Accessed 3 Feb. 
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2021.
-sn
 
 ***
 <p align="left">
