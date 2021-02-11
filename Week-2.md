@@ -58,16 +58,51 @@ it says Internet Protocol Version 4 (TCP/IPv4), right click and select obtain an
 
 
 ## New tech terms and more:
-**SNMP Traps**
+**SNMP Traps:**
 
+SNMP traps are alert messages sent from a device with SNMP enabled to the SNMP manager/server. SNMP traps are asynchronous messages meant to send significant issues or events to the SNMP manager. These messages are the main form of communication between the SNMP agent and SNMP manager. Most newer devices can send trap alerts on their own. For the older devices which are not compatible with SNMP a device has to be setup to convert convert messages to SNMP trap messages. For each version of SNMP there are trap messages which correspond to each version. Trap messages can be encoded and one method is to use granular traps. Each granular trap has a unique OID. One downside to SNMP traps is that after a SNMP trap message is sent, there is nothing to ensure the message has been received by the SNMP manager. Also because SNMP messages are asynchronous there isn't an automatic way to tell if a device is still online or not.([_SNMP Trap Basics_](https://www.dpstele.com/snmp/trap-basics.php))
 
- ([_Containerization_](https://www.ibm.com/cloud/learn/containerization))
+**SNMP OID :**
 
-**Other Proprietary Network Management solutions :**
-[("Why and How...")](https://www.agilest.org/agile-project-management/agile-operations/#:~:text=Agile%20Operations%20is%20the%20use,maintenance%20of%20a%20software%20system.&text=At%20the%20very%20least%2C%20Agile,a%20changing%20and%20uncertain%20environment.).
+The SNMP OID stands for Object Identifiers, and are used to identify each managed device and its status with a unique identifier and are in the MIB hierarchy. OID follows a tree like a string of numbers. An example OID would look like this: 1.3.6.1.4.1.2682.1.4.5.1.1.99.1.1.6. The first 6 numbers listed are the usually the same for every device. 
 
-**Management Information Base (MIB)**
-[("Distributed Computing for...")](https://www.ionos.com/digitalguide/server/know-how/what-is-distributed-computing/).
+| number | explanation |
+| ------ | ------------ | 
+|   1    | This is the ISO and indicates this is a OID |
+|  .3    | This is the ORG and specifies the organization which built the device |
+|  .6    | This is the DOD as the Department of Defense created the Internet first | 
+|  .1    | This is the value for internet to indicate all the communication will happen through the Internet| 
+|  .4    | This value indicates this device was made by a private organization and not the government |
+|  .1    | This indicates this device was made by a enterprise or business |  
+
+The next 3 numbers are more about the manufacturer and type 
+| number | explanation |
+| ------ | ----------- |
+| .2682  | This is the name of the organization who manufactured the device |
+| .1     | This explains what type of device this is, in this case it is an alarm clock | 
+| .4     | This indicates the device is a remote terminal unit |
+
+The last 7 digits of the address report specific information about the device   
+  
+| number | explanation |
+| ------ | ----------- |
+|   .5   |  This indicates a discrete alarm point|
+|   .1   |  specifies point in the device|
+|   .1   |  port for this alarm point |
+|   .99  |  address for this alarm point|
+|   .1   |  display for the alarm point|
+|   .1   |  alarm point number|
+|   .6   |  state of the point|
+
+[("SNMP MIB and OIDs")](https://www.netadmintools.com/snmp-mib-and-oids).
+
+Below is a visualization of a OID tree
+
+![OID tree](https://blog.paessler.com/hs-fs/hubfs/blog/archive/oid-tree-infographic-1.png?width=520&name=oid-tree-infographic-1.png)
+
+**SNMP (MIB)**
+
+The MIB or Management Information Base takes the OIDs and organizes them. MIB files are saved in files with the extensions _.my_, _.mib_, or _.txt_. Most of the time device manufacturers deliver any necessary MIB files with devices that support SNMP. MIBs are very helpful, since OIDs are typically very long and can be 40 or more tuples of digits. So the MIB helps as it provides a name, definition, and description of the object. It also includes any useful metadata. If ip addresses are like OIDs, then the MIB is like a DNS entry. [(Wittmann)](https://blog.paessler.com/snmp-monitoring-via-oids-mibs). Another interesting aspect about MIBs is that you can create custom MIBs as. For someone to create their own MIB, they need to know which objects to include in the MIB and make a list of desired objects and determine the place of the MIB in the OID hierarchy. The new MIB needs to be placed within tis own place on the tree so it won't conflict with the pre-existing MIB[("SNMP Protocol Architecture...")](https://www.comparitech.com/net-admin/snmp-mibs-oids-explained/). 
 
 ***
 Sources:
