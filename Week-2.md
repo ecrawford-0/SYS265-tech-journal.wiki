@@ -129,7 +129,7 @@ Wittmann, Martina. _SNMP Explained: What You Must Know About Monitoring via MIB 
 </p>
 
 <p align="right">
-    <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-3# "> next ➡️  </a>
+    <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-4# "> next ➡️  </a>
 </p>
 
 
