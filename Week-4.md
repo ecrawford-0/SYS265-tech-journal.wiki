@@ -1,13 +1,3 @@
-download key
-navigate to folder
-connect to ec2 with command 
-ssh ec-user@[the ip address] SYS265-SP21.pem
-
-to update all the software use the command `sudo yum update`
-install python 3.8 with command 
-sudo yum install python3
-
-
 # Lab Summary
 In this week's lab it is different than previous weeks as I setup a linux and windows machine on Amazon Web Services (AWS). I had to setup an amazon was educate t After creation of the machines I could connect to them over ssh or remote desktop but I needed to have the correct ssh keys to connect to the linux machine, and on the windows machine I needed to decrypt the administrator password using the correct key.   
 
@@ -51,7 +41,7 @@ Now to test the firewall I installed python version 3.8.3, and used it to starte
 After the firewall rules was added, the simple http server could be accessed via port 9000 by anyone. To make it so that not everyone can't access the web server change the source section from 0.0.0.0/0 to your ip address of the machine accessing the the http server. 
 
  
-### Step 3. Create Windows 2019 instance and connect via RDP
+### Step 3. Create Windows 2019 instance 
 The steps to create the Windows 2019 instance are extremely similar to the steps to create a RedHat instance. For the Amazon Machine Image (AMI), I selected Microsoft Server 2019 with Base Containers
 
 <img src="https://user-images.githubusercontent.com/61421800/108879782-9a292580-75cf-11eb-8da6-138046790a4c.PNG">
@@ -64,6 +54,10 @@ In the next step I launched the instance, but instead of creating a new key pair
 
 <img src="https://user-images.githubusercontent.com/61421800/108880654-7dd9b880-75d0-11eb-93fa-75d480a8e2f0.PNG">
 
+ 
+### Step 4. Connect to windows machine via RDP
+
+To connect to the windows machine ssh can't be used and instead RDP or remote desktop protocol. First the firewall inbound rules have to edited to allow inbound RDP traffic. 
 
 
 ## Reflection
