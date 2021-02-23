@@ -64,10 +64,10 @@ To connect to the windows machine ssh can't be used and instead RDP or remote de
 
 ***
 <p align="left">
-    <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-1">⬅️  previous </a>
+    <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-2">⬅️  previous </a>
 </p>
 
 <p align="right">
-    <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-3# "> next ➡️  </a>
+    <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-5 "> next ➡️  </a>
 </p>
 
