@@ -57,10 +57,17 @@ In the next step I launched the instance, but instead of creating a new key pair
  
 ### Step 4. Connect to windows machine via RDP
 
-To connect to the windows machine ssh can't be used and instead RDP or remote desktop protocol. First the firewall inbound rules have to edited to allow inbound RDP traffic. 
+To connect to the windows machine ssh can't be used and instead RDP or remote desktop protocol. First the firewall inbound rules have to edited to allow inbound RDP traffic. I added port 3389 open for inbound RDP traffic.
 
+<img src="https://user-images.githubusercontent.com/61421800/109026860-33b70c80-768e-11eb-85c5-d800c56ba00c.PNG">
 
-## Reflection
+Now I can could connect to my windows machine, although I don't have the administrator password to actually login to the machine. To get the password, I need to use the SYS265-SP21.pem file to decrypt the administrator password. On the instance page, under Actions -> Security -> Get Windows password. I uploaded the private key, and was provided the password to the account.
+
+<img src="https://user-images.githubusercontent.com/61421800/109028903-48949f80-7690-11eb-8ed9-7f959d3ff7a7.PNG">
+
+## Reflection of lab
+
+I thought overall the lab was straightforward I already had experience setting up a CentOS 8 virtual machine on AWS, so it was easier for me to create the virtual machines. Although it was new connecting to a windows machine and decrypting the password with my private key. This lab also helped in my understanding of how the public and private keys are used for connecting to the virtual machines. In terms of troubleshooting, I only had one issue where after I opened port 9000, on the RedHat machine to test the firewall. I couldn't connect to the webserver and got a 400 Bad request error. I wasn't exactly sure the cause but I turned off the instance and turned it back on and did the exact same steps and everything worked and I could access the webserver.
 
 ***
 <p align="left">
