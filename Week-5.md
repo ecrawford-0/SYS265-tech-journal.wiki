@@ -27,8 +27,12 @@ on steps 1-3
 follow the exact commands from the guide: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-compose-on-ubuntu-20-04 on step 1
 
 # docker web app
-1. let port through (in my case it was port 49153)
-2. use command `sudo ufw enable`
-3. `sudo ufw allow 49153/tcp`
-4. `sudo ufw reload`
-5. `sudo ufw status`
+1. let port through (in my case it was port 49155)
+2. install firewalld with command `sudo apt-get install firewalld`
+3. disable the default firewall with the command `sudo ufw disable`
+4. add the port through the firewall with the command `sudo firewall-cmd --permanent --add-port=49155/tcp`
+5. browse to docker01-emily:49155 and it should be a success
+
+# wordpress docker
+1. use this guide: https://docs.docker.com/compose/wordpress/ 
+2. I was having an issue when running the command docker-compose up -d, [insert screenshot] to fix it I simply restarted docker, and reran the command and it worked.
