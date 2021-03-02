@@ -18,8 +18,7 @@ First I created a new directory called `owncloud-docker-server` and downloaded a
 
 ![1](https://user-images.githubusercontent.com/61421800/109676841-15965400-7b47-11eb-9159-46805e14fdb7.PNG)
 
-Next I edited the file as some of the values where set to variables, although I just hard coded the values. Below is what my yaml file looks like. You can also download the file [here](https://drive.google.com/file/d/1ZPWzdQV7AwRu8-T3j2cNnXt0LtBdcqqs/view?usp=sharing), if that link doesn't work the file is [here](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/docker-compose.yml) as well
-
+Next I edited the file as some of the values where set to variables, although I just hard coded the values. Below is what my yaml file looks like. You can also download the file [here](https://drive.google.com/file/d/1ZPWzdQV7AwRu8-T3j2cNnXt0LtBdcqqs/view?usp=sharing), if that link doesn't work the file is [here](https://raw.githubusercontent.com/ecrawford-0/SYS265-tech-journal/main/docker-compose.yml) as well. 
         
      
         option routers 10.0.5.2;
