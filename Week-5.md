@@ -65,7 +65,8 @@ This should fix the issue and rerun the `docker-compose up -d` command again and
 
 ## Reflection of lab
 For this week's lab using docker wasn't the hardest part surprisingly as there was only a few places where the command wouldn't work as expected. Instead most of the time troubleshooting was dealing with the differences in Ubuntu as I am more accustomed to CentOS. 
-## differences between centOS and ubuntu 
+
+### differences between centOS and ubuntu 
 One thing that really tripped me up was when I was first creating the named admin user for the machine I would use the command `sudo useradd emily` then set the password with the command `sudo passwd emily`, finally I would add the user to the wheel group with the command `sudo usermod -aG wheel emily` on CentOS. Although the process is a little different on Ubuntu. While you can add a user with the command `useradd` the issue is the username doesn't show up on the terminal and will look like this:
 
 ![image](https://user-images.githubusercontent.com/61421800/109591403-6e300780-7adb-11eb-8ce8-e7f3eb963cc7.png)
@@ -74,7 +75,7 @@ So to add a user which would have the name show up in the terminal I had to use 
 
 ![techjournal_7PNG](https://user-images.githubusercontent.com/61421800/109591635-e0085100-7adb-11eb-9433-10fe630fcd81.PNG)
 
-Another difference in Ubuntu vs CentOS that was a challenge was the firewall. In centOS the default firewall is firewalld while the default firewall in Ubuntu is ufw, and is off by default. 
+To add the user to the admin group in Ubuntu, I added my account to the sudo group instead of the wheel group in CentOS. I used the command `sudo usermod -aG sudo emily`. Another difference in Ubuntu vs CentOS that was a challenge was the firewall. In centOS the default firewall is firewalld while the default firewall in Ubuntu is ufw, and is off by default. I was having difficulties with the default firewall, so I simply disabled it and installed firewalld and used the firewall-cmd commands and everything worked as expected.
  
 ***
 <p align="left">
