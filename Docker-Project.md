@@ -14,4 +14,32 @@ To simply run owncloud with no custom configurations the process is extremely si
 ## Custom setup
 While the simple setup is very convenient as the it works right out of the box without any extra configuration. There are a few things I would like to change about the installation. One being the default username and password.
 
+First I created a new directory called `owncloud-docker-server` and downloaded a basic docker-compose yaml file with the command `wget wget https://raw.githubusercontent.com/owncloud/docs/master/modules/admin_manual/examples/installation/docker/docker-compose.yml`
+
+![1](https://user-images.githubusercontent.com/61421800/109676841-15965400-7b47-11eb-9159-46805e14fdb7.PNG)
+
+Next I edited the file as some of the values where set to variables, although I just hard coded the values. Below is what my yaml file looks like. You can also download the file [here](https://drive.google.com/file/d/1ZPWzdQV7AwRu8-T3j2cNnXt0LtBdcqqs/view?usp=sharing), if that link doesn't work the file is [here](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/docker-compose.yml) as well
+
+        
+     
+        option routers 10.0.5.2;
+
+        option subnet-mask 255.255.255.0;
+
+        option domain-name "emily.local";
+
+        option domain-name-servers 10.0.5.5;
+
+        range 10.0.5.100 10.0.5.150;
+
+    }    
+
+After I saved the file and then ran the container with the command `sudo docker-compose up -d` It will pull the mariadb, redis, and owncloud containers, so it will take a few minutes. 
+
+![2](https://user-images.githubusercontent.com/61421800/109679922-006ef480-7b4a-11eb-9784-a372f8ef8b22.PNG)
+
+To make sure everything is running, use the command `sudo docker ps` and there will be three new containers which should have the healthy status
+
+![2 5PNG](https://user-images.githubusercontent.com/61421800/109679909-fea53100-7b49-11eb-9cf5-bfc08b2a7ea6.PNG)
+
  
