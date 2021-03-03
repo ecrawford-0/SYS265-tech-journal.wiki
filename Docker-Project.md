@@ -19,19 +19,11 @@ First I created a new directory called `owncloud-docker-server` and downloaded a
 ![1](https://user-images.githubusercontent.com/61421800/109676841-15965400-7b47-11eb-9159-46805e14fdb7.PNG)
 
 Next I edited the file as some of the values where set to variables, although I just hard coded the values. Below is what my yaml file looks like. You can also download the file [here](https://drive.google.com/file/d/1ZPWzdQV7AwRu8-T3j2cNnXt0LtBdcqqs/view?usp=sharing), if that link doesn't work the file is [here](https://raw.githubusercontent.com/ecrawford-0/SYS265-tech-journal/main/docker-compose.yml) as well. 
-        
-     
-        option routers 10.0.5.2;
 
-        option subnet-mask 255.255.255.0;
+![5](https://user-images.githubusercontent.com/61421800/109872616-a7cb5480-7c3a-11eb-8921-8e2b704f9511.PNG)
 
-        option domain-name "emily.local";
+![6 (2)](https://user-images.githubusercontent.com/61421800/109872621-a9951800-7c3a-11eb-96d5-af6fada1bb8e.PNG)
 
-        option domain-name-servers 10.0.5.5;
-
-        range 10.0.5.100 10.0.5.150;
-
-    }    
 
 After I saved the file and then ran the container with the command `sudo docker-compose up -d` It will pull the mariadb, redis, and owncloud containers, so it will take a few minutes. 
 
@@ -41,4 +33,9 @@ To make sure everything is running, use the command `sudo docker ps` and there w
 
 ![2 5PNG](https://user-images.githubusercontent.com/61421800/109679909-fea53100-7b49-11eb-9cf5-bfc08b2a7ea6.PNG)
 
- 
+You then should be able to navigate to the webgui and login. One thing to note, if you previously setup owncloud, but changed the admin username or password and want to change it. You need to delete all the data including anything that was on the cloud and other information, so you are essentially reinstalling owncloud. To do this run the command `docker volume prune` 
+
+Below is a screenshot of the webgui with the login as emily rather than admin
+![4](https://user-images.githubusercontent.com/61421800/109872923-101a3600-7c3b-11eb-936a-2e0128fd7005.PNG)
+
+
