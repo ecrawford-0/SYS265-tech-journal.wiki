@@ -57,6 +57,7 @@ To summarize these are the steps for working with git
 `git pull`  : pull down the remote repo 
 
 `git status` : check the status of any files added or not added
+`git checkout [file from remote repo]` : can be used to recover files from remote repo if deleted from the local repo 
 
 
 ## Part 2: securing SSH
@@ -69,7 +70,7 @@ On docker01 I manually created a new user called sys265 as well as a home direct
 Now I can ssh in with the user sys265 from web01 to docker01 and I don't have to use a password since when I ssh in, I use the private key on web01 and it checks with the public key on docker01 and as the public and private key are mathematically related, it does some calculations and lets me login. I also created a script that creates a user that can ssh into web01 using public/private keys [here](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/linux/centos7/secure-ssh.sh). In the script I also edit the ssh config file to change it allow root to login over ssh using the command 
 `sudo sed 's/#\?\(PermitRootLogin\s*\).*$/\1 no/' /etc/ssh/sshd_config > temp.txt` and `sudo mv -f temp.txt /etc/ssh/sshd_config`.
 
-### to summarize how I used keys 
+### summary of how public/private keys are used for to ssh into a device without a password
 1. generate keys on machine to ssh into other machines
 2. upload the public key from local repo to remote repo
 3. on second computer that will be sshed into, and add the public key of the server from the remote repo
@@ -83,12 +84,3 @@ Now I can ssh in with the user sys265 from web01 to docker01 and I don't have to
 <p align="right">
     <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-7 "> next ➡️  </a>
 </p>
-
-
-
-this week the upstream gateway (10.0.17.2) was down, so I recreated the necessary machines on my local machine.
-I used 
-
-`ssh-keygen -b 2048 -t rsa -f /tmp/sshkey -q -N ""`
-http://www.linuxproblem.org/art_9.html
-https://kennethghartman.com/change-config-settings-using-a-bash-script/
