@@ -69,8 +69,6 @@ On docker01 I manually created a new user called sys265 as well as a home direct
 Now I can ssh in with the user sys265 from web01 to docker01 and I don't have to use a password since when I ssh in, I use the private key on web01 and it checks with the public key on docker01 and as the public and private key are mathematically related, it does some calculations and lets me login. I also created a script that creates a user that can ssh into web01 using public/private keys [here](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/linux/centos7/secure-ssh.sh). In the script I also edit the ssh config file to change it allow root to login over ssh using the command 
 `sudo sed 's/#\?\(PermitRootLogin\s*\).*$/\1 no/' /etc/ssh/sshd_config > temp.txt` and `sudo mv -f temp.txt /etc/ssh/sshd_config`.
 
-**_MAYBE DELETE this_** I also created another script for the server to generate the rsa keys and upload them to git as well, you can find that [here]()
-
 ### to summarize how I used keys 
 1. generate key on server
 2. upload the public key from server to remote repo
