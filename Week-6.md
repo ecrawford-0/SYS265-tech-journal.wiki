@@ -70,11 +70,10 @@ Now I can ssh in with the user sys265 from web01 to docker01 and I don't have to
 `sudo sed 's/#\?\(PermitRootLogin\s*\).*$/\1 no/' /etc/ssh/sshd_config > temp.txt` and `sudo mv -f temp.txt /etc/ssh/sshd_config`.
 
 ### to summarize how I used keys 
-1. generate key on server
-2. upload the public key from server to remote repo
-3. on client computer create a new user, and add the public key of the server from the remote repo
-4. ssh from client computer with new user using public key to connect to server 
-
+1. generate keys on machine to ssh into other machines
+2. upload the public key from local repo to remote repo
+3. on second computer that will be sshed into, and add the public key of the server from the remote repo
+4. ssh from first computer with new user using public key to connect to the second machine
 
 ***
 <p align="left">
