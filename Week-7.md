@@ -1,4 +1,28 @@
-For this lab, the machines nmon01, web01, and docker01 were retired and three new machines were added called controller-emily, ansible1-emily, and ansible2-emily
+# Lab Summary
+
+
+In this week's the focus was on automating the process of downloading services and software using ansible. For this lab, the machines nmon01, web01, and docker01 were retired and three new machines were added called controller-emily, ansible1-emily, and ansible2-emily. Controller was used to control ansible1, ansbile2, as well mgmt01 and wks01. 
+
+
+## New Machine setup:
+| hostname  | ip address and submask | gateway  |    dns   | Network Adapter 1  | OS |
+| --------- |  ---------   | -------- | -------- | ----------------   | ----------- | 
+| controller-emily|  10.0.5.90/24 | 10.0.5.2 | 10.0.5.5 | LAN              | ubuntu |
+| ansible1-emily|  10.0.5.91/24 | 10.0.5.2 | 10.0.5.5 | LAN              | centOS7  | 
+
+
+
+## Steps taken in lab
+### Part 1. Installing and using git
+## Part 2: securing SSH
+***
+<p align="left">
+    <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-5">⬅️  previous </a>
+</p>
+
+<p align="right">
+    <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-7 "> next ➡️  </a>
+</p>
 
 controller - ubuntu v.20.04.1 server
 ansible 1 - centOS7
