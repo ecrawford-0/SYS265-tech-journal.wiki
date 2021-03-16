@@ -41,5 +41,15 @@ Then on mgmt01 login to controller
 with a passphrase then copy the public keys to the 
 
 
+after when installing the custom playbook I installed nextcloud
+- first on controller, installed the role with command `ansible-galaxy install rbicker.nextcloud -p roles/
+- then changed the inventory file so that ansible1 was part of the nextcloud group 
+- Then I created the file located at roles/nextcloud.yml
+- finally I ran the playbook with the command `ansible-playbook -i inventory.txt 
+- then I sshed onto deployer@ansible1
+- I added port 443 through firewall with command `sudo firewall-cmd --add-port=443/tcp --permanent`
+- Then I reloaded the firewall with the command `sudo firewall-cmd --reload
+- Then I changed the file at /var/www/nextcloud/config/config.php and changed it so asible1-emily was a trusted domain
+- Next I restarted the nginx service with the command `systemctl restart nginx`
 
 
