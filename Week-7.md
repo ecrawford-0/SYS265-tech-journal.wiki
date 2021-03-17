@@ -52,16 +52,28 @@ Now I could ssh to deployer@ansible1 or deployer@ansible2 using the rsa passphra
 
 ![tech-journal-6](https://user-images.githubusercontent.com/61421800/111341088-924d2600-864f-11eb-8334-ae4677e2480d.PNG) 
 
-### Part 3. 
-### Part 4. Installing custom roles using Ansible-galaxy
+### Part 3. Running commands on multiple systems with ansible
+Now ansible can be used to push out a single command to multiple computers, but first I created an ansible folder, and inside the folder, a file called inventory.txt, finally I created folder called roles which is empty. In the inventory file I added the ansible1-emily and ansible2-emily, so the file looks like the screenshot below  
+
+Then I ran some commands using ansible to push any simple command such as  id or uptime to both ansible1 and ansible2. The syntax is as follows `ansible [the hosts to run the command on, can be the value 'all' or a designated group -a [the command to run] inventory.txt` Besides running ansible on all the hosts in the inventory file, groups can be designated in the inventory file and when running the ansible command, a group can designated and commands will only be run on the hosts apart of a certain group. The screenshot below first shows the commands id and uptime being run on ansible1 and ansible2, as they are all the hosts designated in the inventory.txt file. Then I edit the inventory.txt file and create a group called webmin and then add ansible2 to the group. When I run ansible command, it runs the command id and uptime to ansible2 only. 
+ 
+![tech-journal-7](https://user-images.githubusercontent.com/61421800/111400136-11b51680-869d-11eb-8b19-a006cb03ad75.PNG)
+
+### Part 4. Installing custom roles using Ansible-galaxy 
+
+Besides just running simple commands like ping or id, ansible can be used to perform more complex actions like downloading and configuring a new service using ansible roles. For this lab I downloaded ansible roles other users created on ansible galaxy. The first role I installed was webmin, which is a    
+web-based monitoring tool. I used the command `ansible-galaxy install seuadmin.webmin -p roles/` the -p roles/ indicates the location of where the role will be installed. Now that I installed the role, I have to create a ansible playbook, I named mine webmin.yml and it is located in [/home/deployer/ansible/roles]()
+
+
+
 ### Part 5. Ansible on Windows 
 ***
 <p align="left">
-    <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-5">⬅️  previous </a>
+    <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-6">⬅️  previous </a>
 </p>
 
 <p align="right">
-    <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-7 "> next ➡️  </a>
+    <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-8 "> next ➡️  </a>
 </p>
 
 
