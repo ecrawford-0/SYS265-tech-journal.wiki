@@ -11,12 +11,19 @@ In this week's the focus was on automating the process of downloading services a
 | ansible1-emily|  10.0.5.91/24 | 10.0.5.2 | 10.0.5.5 | emily.local              | centOS7  | 
 | ansible2-emily|  10.0.5.92/24 | 10.0.5.2 | 10.0.5.5 | emily.local              | centOS8 |
 
-## links to config files used for lab:
-| file name including path  | device | description   |
+## Links to config files used for lab:
+| file name including path  | device | description   | 
 | --------- |  ---------   | -------- | 
-| 00|   |  | 
-| |   |  | 
-| |   |  | 
+| [/etc/hosts](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/controller1-emily/hosts)| controller  | this is the hosts file, I changed the second line of the file to reflect my hostname controller-emily | 
+| [/etc/cloud/cloud.cfg](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/controller1-emily/cloud.cfg)| controller  | this file I changed so that the new hostname would be preserved |  
+|[/etc/netplan/00-installer-config.yaml](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/controller1-emily/00-installer-config.yaml) | controller  | This file is used to configure the networking for controller |  
+|[etc/sudoers.d/sys265](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/ansible1/sys265) | ansible1 and ansible 2   | In this file I added a rule that would allow the user deployer to use the sudo command without entering a password |  
+|[/home/deployer/ansible/inventory.txt](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/controller1-emily/ansible/inventory.txt) | controller   | This file is used by ansible and identifies the hosts which ansible can run commands to as well as what group the hosts are part of |  
+| [/home/deployer/ansible/roles/webmin.yml](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/controller1-emily/ansible/roles/webmin.yml) | controller   | This is the ansible playbook file to install webmin on ansible2 |  
+|[/home/deployer/ansible/roles/nextcloud.yml](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/controller1-emily/ansible/roles/nextcloud.yml) | controller  | This is the ansible playbook to install and configure nextcloud on ansible1  |  
+| [/var/www/nextcloud/config/config.php](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/ansible1/config.php)| ansible1   | This is the config file for nextcloud, I had to add ansible1-emily as a trusted domain |  
+| [/home/deployer/ansible/ansible.cfg](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/controller1-emily/ansible/ansible.cfg)| controller  | This file is the config file for ansible and I changed the file to disable host key checking |  
+| [/home/deployer/ansible/roles/windows_software.yml](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/controller1-emily/ansible/roles/windows_software.yml)| controller  | This is the ansible playbook to install several windows application to mgmt01 and wks01  |  
 
 
 ## Steps taken in lab
@@ -34,9 +41,9 @@ Finally I ran command `hostnamectl set-hostname controller-emily`. Then I logged
 
 ![tech-journal-3](https://user-images.githubusercontent.com/61421800/111333233-e1438d00-8648-11eb-95ce-831c352e5a09.PNG)
 
-Next I moved on to configuring ansible1. I added a sudo user called deployer with the command `sudo useradd deployer`, then I added them to the wheel group with the command `sudo usermod -aG wheel deployer`. Next to change the network settings and hostname I used nmtui and set the ip address, gateway, dns server, search domain, and hostname so it reflects the [table]() above. To apply the changes I ran the command `sudo systemctl restart network`
+Next I moved on to configuring ansible1. I added a sudo user called deployer with the command `sudo useradd deployer`, then I added them to the wheel group with the command `sudo usermod -aG wheel deployer`. Next to change the network settings and hostname I used nmtui and set the ip address, gateway, dns server, search domain, and hostname so it reflects the [table](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-7#new-machine-setup) above. To apply the changes I ran the command `sudo systemctl restart network`
 
-Next I configured ansible2, the process was very similar to setting up on ansible1, except for a few changes. I added a new user called deployer with the  command `useradd deployer`, then I added them to the wheel group with the command `usermod -aG wheel deployer`. Then I used nmtui and changed the network settings and set the hostname to reflect the [table]() above. To apply the network changes I ran the command `sudo nmcli connection down ens192 && sudo nmcli connection up ens192`. To apply the hostname changes, I simply logged out and logged back in. 
+Next I configured ansible2, the process was very similar to setting up on ansible1, except for a few changes. I added a new user called deployer with the  command `useradd deployer`, then I added them to the wheel group with the command `usermod -aG wheel deployer`. Then I used nmtui and changed the network settings and set the hostname to reflect the [table](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-7#new-machine-setup) above. To apply the network changes I ran the command `sudo nmcli connection down ens192 && sudo nmcli connection up ens192`. To apply the hostname changes, I simply logged out and logged back in. 
 
 Finally I added DNS records for ansible1, ansible2, and deployer via mgmt01. 
 
