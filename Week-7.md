@@ -11,6 +11,14 @@ In this week's the focus was on automating the process of downloading services a
 | ansible1-emily|  10.0.5.91/24 | 10.0.5.2 | 10.0.5.5 | emily.local              | centOS7  | 
 | ansible2-emily|  10.0.5.92/24 | 10.0.5.2 | 10.0.5.5 | emily.local              | centOS8 |
 
+## links to config files used for lab:
+| file name including path  | device | description   |
+| --------- |  ---------   | -------- | 
+| 00|   |  | 
+| |   |  | 
+| |   |  | 
+
+
 ## Steps taken in lab
 
 ### Step 1. Setting up new machines 
@@ -81,9 +89,17 @@ Next I edited the inventory file so that ansible1 was part of a group called nex
 
 ### Part 5. Ansible on Windows 
 
-While I have been using ansible to push commands to linux machines, ansible is also compatible with windows. To prepare mgmt01 for ansible, I made sure OpenSSH was running, and then I set Powershell to be the default shell for SSH by running the commands in a powershell terminal on mgmt01 `Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true` followed by the command `New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force`. Now I could ssh from controller to mgmt01 using my named adm account. I then needed to update  
+While I have been using ansible to push commands to linux machines, ansible is also compatible with windows. To prepare mgmt01 for ansible, I made sure OpenSSH was running, and then I set Powershell to be the default shell for SSH by running the commands in a powershell terminal on mgmt01 `Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true` followed by the command `New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force`. Now I could ssh from controller to mgmt01 using my named adm account by using the command `ssh emily.crawford-adm@emily.local@mgmt01-emily`. I then updated my inventory.txt file and added mgmt01-emily to a group called [windows] and set the ansible variable to be powershell. To test everything is working to this point I ran the command `ansible windows -i inventory.txt -m win_ping -u emily.crawford-adm@emily.local --ask-pass` In the command the `-m win_ping` is running a module for sending a ping for windows devices rather than me specifying some command. The next flag `-u emily.crawford-adm@emily.local` is specifying which user I want to login, finally the `--ask-pass` flag will prompt me to enter the password for emily.crawford-adm to run the module.
 
+![tech-journal-10](https://user-images.githubusercontent.com/61421800/111412663-32886680-86b3-11eb-9749-8d8b7c484010.PNG)
 
+Next I added wks01 as a host in the inventory file, and this is the final time I edited the file and this is the version uploaded to Github [here](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/controller1-emily/ansible/inventory.txt). Although if I try to run the win_ping module it will fail for wks01 as I have not sshed into wks01 and have not added the host to the list of known hosts. To get around this, I simply created a file called [ansible.cfg](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/controller1-emily/ansible/ansible.cfg) and set the defaults to not check the host key. Next I tested that I could ping wks01 and mgmt01 from controller using the win_ping module with the command `ansible windows -i inventory.txt -m win_ping -u emily.crawford-adm@emily.local --ask-pass`
+
+![tech-journal-11](https://user-images.githubusercontent.com/61421800/111413809-52b92500-86b5-11eb-9fec-dfe91d207626.PNG)
+
+Now that I now I can push commands to both windows machines from controller, I used win_chocolatey to install some windows applications on both devices from controller. I created a new ansible playbook called [windows_software.yml](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/controller1-emily/ansible/roles/windows_software.yml). The file will download firefox, 7zip, and notepad++. After I ran the playbook with the command `ansible-playbook -i inventory.txt roles/windows_software.yml -u emily.crawford-adm@emily.local --ask-pass`
+
+![tech-journal-12](https://user-images.githubusercontent.com/61421800/111414563-93fe0480-86b6-11eb-906a-c395e63b382a.PNG)
 
 ***
 <p align="left">
