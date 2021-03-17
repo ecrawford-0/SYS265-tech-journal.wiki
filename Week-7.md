@@ -62,11 +62,29 @@ Then I ran some commands using ansible to push any simple command such as  id or
 ### Part 4. Installing custom roles using Ansible-galaxy 
 
 Besides just running simple commands like ping or id, ansible can be used to perform more complex actions like downloading and configuring a new service using ansible roles. For this lab I downloaded ansible roles other users created on ansible galaxy. The first role I installed was webmin, which is a    
-web-based monitoring tool. I used the command `ansible-galaxy install seuadmin.webmin -p roles/` the -p roles/ indicates the location of where the role will be installed. Now that I installed the role, I have to create a ansible playbook, I named mine webmin.yml and it is located in [/home/deployer/ansible/roles]()
+web-based monitoring tool. I used the command `ansible-galaxy install seuadmin.webmin -p roles/` the -p roles/ indicates the location of where the role will be installed. Now that I installed the role, I have to create a ansible playbook, I named mine webmin.yml and it is located in [/home/deployer/ansible/roles](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/controller1-emily/ansible/roles/webmin.yml)
+
+![tech-journal-8](https://user-images.githubusercontent.com/61421800/111401107-0a8f0800-869f-11eb-9a52-555079351d32.PNG)
+
+Next I ran the ansible playbook with the command `ansible-playbook -i inventory.txt roles/webmin.yml`, the service webmin will be installed and configured, and then I can view the webmin system information via the web interface. 
+
+![6](https://user-images.githubusercontent.com/61421800/111402009-c866c600-86a0-11eb-9d9c-640fdef0997f.PNG)
+
+I also installed a role from the user rbicker to install and configure a service called nextcloud on ansible1. First I installed the service from ansible-galaxy with the command `ansible-galaxy install rbicker.nextcloud -p roles/`. Next I created the playbook file called nextcloud.yml located at [/home/ansible/roles/](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/controller1-emily/ansible/roles/nextcloud.yml) 
+
+![tech-journal-9](https://user-images.githubusercontent.com/61421800/111402983-922a4600-86a2-11eb-8432-26b05efcced8.PNG)
+
+Next I edited the inventory file so that ansible1 was part of a group called nextcloud, and I left ansible2 as part of the webmin group. Then I ran the playbook with the command `ansible-playbook -i inventory.txt roles/nextcloud.yml`. This role had many tasks to complete, but after all 63 tasks were completed I could use the nextcloud service. Although there were two actions I needed to perform which were not apart of the tasks ran in the playbook. The first was I needed to open the firewall on port 443 on ansible1 by running the command `sudo firewall-cmd --add-port=443/tcp --permanent`, then reloaded the firewall with the command `sudo firewall-cmd --reload`.  Next I had to slightly edit the trusted hosts setting in the configuration file located at [/var/www/nextcloud/config/config.php](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/ansible1/config.php). After I restarted the nginx service, which nextcloud runs on with the command `sudo systemctl restart nginx`
 
 
+![tech-journal-next-cloud-config](https://user-images.githubusercontent.com/61421800/111404451-29909880-86a5-11eb-8850-dc848c088cd5.PNG)
 
 ### Part 5. Ansible on Windows 
+
+While I have been using ansible to push commands to linux machines, ansible is also compatible with windows. To prepare mgmt01 for ansible, I made sure OpenSSH was running, and then I set Powershell to be the default shell for SSH by running the commands in a powershell terminal on mgmt01 `Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true` followed by the command `New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force`. Now I could ssh from controller to mgmt01 using my named adm account. I then needed to update  
+
+
+
 ***
 <p align="left">
     <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-6">⬅️  previous </a>
@@ -75,24 +93,4 @@ web-based monitoring tool. I used the command `ansible-galaxy install seuadmin.w
 <p align="right">
     <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-8 "> next ➡️  </a>
 </p>
-
-
-
-login to all the machines
-
-
-with a passphrase then copy the public keys to the 
-
-
-after when installing the custom playbook I installed nextcloud
-- first on controller, installed the role with command `ansible-galaxy install rbicker.nextcloud -p roles/
-- then changed the inventory file so that ansible1 was part of the nextcloud group 
-- Then I created the file located at roles/nextcloud.yml
-- finally I ran the playbook with the command `ansible-playbook -i inventory.txt 
-- then I sshed onto deployer@ansible1
-- I added port 443 through firewall with command `sudo firewall-cmd --add-port=443/tcp --permanent`
-- Then I reloaded the firewall with the command `sudo firewall-cmd --reload
-- Then I changed the file at /var/www/nextcloud/config/config.php and changed it so asible1-emily was a trusted domain
-- Next I restarted the nginx service with the command `systemctl restart nginx`
-
 
