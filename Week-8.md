@@ -15,7 +15,7 @@ The first step I took in the lab, was to secure ssh, by disabling the capability
 
 - [secure ssh on centos8](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/secure-ssh)
 - [nmcli](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/nmcli)
-- [cockpit](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-8/cockpit)
+- [cockpit](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/cockpit)
 
 
 
