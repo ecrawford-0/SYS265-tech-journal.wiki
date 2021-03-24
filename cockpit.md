@@ -8,13 +8,15 @@ The cockpit project is
 | ansible1-emily|  10.0.5.91/24 |  | 
 | wks01-emily|  10.0.5.150 | machine used to manage ansible2 and ansible1 with the webgui| 
 
-
-
-
-Now to use cockpit, first enable the service on ansible2 with the command `sudo systemctl enable --now cockpit.socket`. Then on wks01, navigate to 10.0.5.234:9090. It will show an error because the page is using a self signed certificate and the browser doesn't trust it, but at the bottom click proceed anyway. Then there is a login page, use the named admin account and password to login. 
+## Installation
+First cockpit needs to be installed on ansible2 use the command:
+```
+sudo systemctl enable --now cockpit.socket
+```
+Next on wks01 navigate to 10.0.5.234:9090. It will show an error because the page is using a self signed certificate and the browser doesn't trust it, but at the bottom click proceed anyway. Then there is a login page, use the named admin account and password to login. 
 ![tech-journal3](https://user-images.githubusercontent.com/61421800/112012680-c87f1f80-8aff-11eb-97d8-82b9efe8cc35.PNG)
 
-
+## Join ansible2 to the domain
 Now to add ansible2 to the emily.local domain on the home page click "join domain" from the homepage, 
 ![tech-journal4](https://user-images.githubusercontent.com/61421800/112012698-ccab3d00-8aff-11eb-9d85-3d1c1fdef278.PNG)
 Next it will bring up a popup menu, enter the domain name as well as a domain admin's username and password.
