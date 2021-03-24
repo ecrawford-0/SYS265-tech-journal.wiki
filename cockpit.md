@@ -71,6 +71,7 @@ If everything goes well then ansible2 will be joined to the domain and it will s
 # Adding domain admin group to sudoer group on ansible
 
 Now that ansible2 is apart of the emily.local domain, I can login as domain users to ansible2, although the domain admins don't have sudo privileges yet. To change this edit the file located at `/etc/sudoers.d/sys265` and change the file so that it looks similar to the screenshot below. One thing to note is that if the sudoer file has any syntax problems then it could break the entire sudo group, so that no user can use the sudo command. So before editing the file make sure to that it is possible to login as root to ansible2 if something goes wrong. Or use `visudo` to edit the file instead. As well as a screenshot [here](https://github.com/ecrawford-0/SYS265-tech-journal/blob/main/ansible2/sys265) is a link to my config file.
+
 ![tech-journal7](https://user-images.githubusercontent.com/61421800/112023428-9e325f80-8b09-11eb-8ece-1f6fb54a4b56.PNG)
 
 ## Manage ansible1 with cockpit as well. 
