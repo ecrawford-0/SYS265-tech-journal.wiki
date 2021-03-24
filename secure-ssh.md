@@ -1,6 +1,7 @@
 # Secure ssh on Centos7 and Centos8
 On both centos7 and centos8, by default ssh is slightly insecure as ssh allows for someone to try login via ssh as the root user. This is a problem as the root user has a lot of power and if an attacker can guess the root password to a machine, then they can do a lot of harm to the system. To prevent this from happening, there is an option in the ssh configuration file can prevent users from sshing as root. As sudo user access config file located `/etc/ssh/sshd_config` at with nano, vi, or any other text editor. Then on the line it says `PermitRootLogin yes`, change that to `PermitRootLogin no`. 
  
+![secure-ssh](https://user-images.githubusercontent.com/61421800/112242266-e2b11e80-8c21-11eb-9939-fa88dc773711.PNG)
 
 After restart the ssh service with the command 
 ```
