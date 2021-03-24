@@ -9,6 +9,6 @@
    * [Week 8 - Centos8](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-8/)
      * [secure ssh](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/secure-ssh)
      * [nmcli](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/nmcli)
-     * [cockpit](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-8)
+     * [cockpit](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/cockpit)
 
 [Docker Project](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Docker-Project)
