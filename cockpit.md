@@ -101,3 +101,4 @@ If everything went correct now you view both ansible1 and ansible2 on the dashbo
 
 ![tech-journal12](https://user-images.githubusercontent.com/61421800/112028722-de481100-8b0e-11eb-9fbf-6fa434b260f7.PNG)
    
+◀️ [back to week 8](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-8) 
