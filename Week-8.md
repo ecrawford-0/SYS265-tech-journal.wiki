@@ -31,14 +31,41 @@ The other major trouble spot was when I editing the sudoers file, I messed up th
 
 ## Research
 
-**Cockpit PCP**:
+**sudoers file**: The sudoers file is located at `/etc/sudoers` by default. While it is possible to edit the file with something nano or vi it is recommended to edit the file with `visudo`. The visudo command will open a normal text editor, although it will validate the syntax of the sudoers file when saved. This is important as a broken sudoers file can break the entire machine and make it impossible for any user besides root to obtain elevated privileges. On centos machines, the visudo editor is configured to use vi, while on ubuntu machines it is configured to use nano. To edit a file with visudo the syntax is 
 
-**NetworkManager**
+```
+visudo -f /etc/sudoers.d/ssy265
+```
+In the file, users, groups, and aliases can be defined and can be configured to have/have not different permissions (_[Ellingwood](https://www.digitalocean.com/community/tutorials/how-to-edit-the-sudoers-file)_).  
 
-**The sudoers file**
+**NetworkManager**: it is a daemon which can detect and configure the networks for systems. Network manager can be used wired or wireless networks. NetworkManager was originally developed by RedHat, but it is currently being hosted by the GNOME project (_[NetworkManager - ArchWiki](https://wiki.archlinux.org/index.php/NetworkManager)_). NetworkManager using dispatcher scripts which are located in the `/etc/NetworkManager/dispatcher.d` directory. Every script needs two inputs which are the interface name of the connection as well as the action to be performed. It is also possible to configure a VPN with NetworkManager, fairly easily as well as activate or deactivate a VPN connection 
+(_[NetworkManager: NetworkManager Reference](https://developer.gnome.org/NetworkManager/stable/NetworkManager.html)_).   
 
+**SELinux:** or Security-Enhanced Linux is a security architecture for Linux systems. It allows the administrators to control user access easier and was originally developed by the NSA. In SELinux there are defined access controls for all applications, processes, and file on a system. There are rules that tell SELinux what can or can't be accessed. So an application or process would make a request to access something like a file. Then the SELinux checks with something called the access vector cache, which stores permissions for the subjects and objects. If SELinux doesn't have enough information in the cache it will send a request to the security server. The security server will then check the security context for the app or process and the file which is trying to be accessed. The security context is taken from the SELinux policy database, and permission is either granted or denied( _[What Is SELinux?](https://www.redhat.com/en/topics/linux/what-is-selinux#:~:text=Security%2DEnhanced%20Linux%20(SELinux),Linux%20Security%20Modules%20(LSM).)_ ).  
 
- 
+***
+
+Sources:
+
+Ellingwood, Justin. “How To Edit the Sudoers File.” _DigitalOcean_, 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://www.digitalocean.com/community/tutorials/how-to-edit-the-sudoers-file. 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Accessed 25 Mar. 2021.
+
+_NetworkManager - ArchWiki_. https://wiki.archlinux.org/index.php/NetworkManager. Accessed 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 24 Mar. 2021.
+
+_NetworkManager: NetworkManager Reference Manual._
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://developer.gnome.org/NetworkManager/stable/NetworkManager.html. Accessed 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 24 Mar. 2021.
+
+What Is SELinux? https://www.redhat.com/en/topics/linux/what-is-selinux. Accessed 24 Mar. 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2021
 
 ***
 <p align="left">
