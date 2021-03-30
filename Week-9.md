@@ -1,4 +1,4 @@
-# Week 9: File Services  
+# Week 9 - File Services  
 For this week's lab I setup DFS as well as creating two shared folders on two new machines which can be accessed by anyone of the network.
 
 ## new machine setup
