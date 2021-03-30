@@ -1,4 +1,4 @@
-# Creating File shares on a windows server core machines 
+# Creating File shares
 
 ## Machines used
 
