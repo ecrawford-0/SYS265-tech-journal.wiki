@@ -12,7 +12,7 @@
      * [cockpit](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/cockpit)
    * [Week 9 - File Services](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-9/)
      * [create file share](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Create-File-Share)
-     * [nmcli](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/setup-DFS)
+     * [setup dfs](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/setup-DFS)
 
 
 [Docker Project](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Docker-Project)
