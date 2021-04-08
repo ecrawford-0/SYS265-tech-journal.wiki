@@ -159,6 +159,6 @@ curl -F file=@/Your-Local-File http://URL/FID?ttl=TIME
 Watch the video <h2>**[here](https://drive.google.com/file/d/1X8zCfjoHOIep2W1e2gQeu4IlbmaHWCzs/view?usp=sharing)**</h2>
 
 
-## Reflection
+## Personal Reflection
 
 Overall I thought SeaweedFS was a fairly decent file share service. Luckily there were not too many big roadblocks in the installation process. The biggest scare in the project was when running the command `make install` it froze all the ubuntu servers and there was a message of "high cpu usage", and everything almost crashed, but it didn't. It seems like SeaweedFS is not too popular as in the initial research there wasn't too much talk about the service, which is shame since the service is quite useful for backend operations. It was very interesting to learn that the popular Hypixel server uses SeaweedFS for managing player worlds. The only strange part of seaweed was that the curl command is used, for adding, and deleting the files. If there was a database attached to seaweedFS to keep track of the fids then that would be good. 
