@@ -21,6 +21,6 @@ For this lab I had to setup two new windows server core machine. I had to networ
 </p>
 
 <p align="right">
-    <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-10"> next ➡️  </a>
+    <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-11"> next ➡️  </a>
 </p>
 
