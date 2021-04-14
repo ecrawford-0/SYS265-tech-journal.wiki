@@ -20,8 +20,6 @@ On mgmt01, I created an OU called test OU, then I created a OU called Software D
 - [Setting up GPO to install puTTY](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Setting-up-GPO-to-install-puTTY)
 - [Searching the Event Log with gui and powershell](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Searching-the-Event-Log-with-gui-and-powershell)  
 
-## Reflections and troubleshooting.
-
 
 <p align="left">
     <a href="https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-9">⬅️  previous </a>
