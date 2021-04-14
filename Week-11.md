@@ -40,7 +40,8 @@ Then I restarted the machine, and now putty is installed on the machine. I then 
 
 ## Articles for this week
 
-- [Creating, deleting, and moving OUs and items via powershell]()
+- [Creating, deleting, and moving OUs and items with gui and powershell]()
+- [Creating a file share]()
 - [Setting up GPO to install puTTY]()
 - [Searching the Event Log with gui and powershell]()  
 
